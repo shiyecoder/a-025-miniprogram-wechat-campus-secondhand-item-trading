@@ -1,0 +1,66 @@
+page { background: #F7F8FA; }
+.goods-list { padding: 24rpx; }
+
+/* 筛选栏 */
+.filter-bar { background: #fff; border-bottom: 1rpx solid #f0f0f0; }
+.filter-tabs { display: flex; padding: 0 16rpx; }
+.filter-tab {
+  flex: 1;
+  text-align: center;
+  font-size: 26rpx;
+  color: #666;
+  padding: 24rpx 0;
+  position: relative;
+}
+.filter-tab.active { color: #4A90FF; font-weight: bold; }
+.filter-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 4rpx;
+  background: #4A90FF;
+  border-radius: 2rpx;
+}
+.price-panel {
+  padding: 24rpx;
+  border-top: 1rpx solid #f0f0f0;
+  background: #FAFBFC;
+}
+.price-inputs { display: flex; align-items: center; }
+.price-input {
+  flex: 1;
+  height: 72rpx;
+  background: #fff;
+  border: 1rpx solid #E5E6EB;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+}
+.price-sep { margin: 0 16rpx; color: #999; }
+.price-actions { display: flex; margin-top: 24rpx; gap: 16rpx; }
+.price-btn {
+  flex: 1;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+}
+.price-btn.reset { background: #F2F3F5; color: #666; }
+.price-btn.apply { background: #4A90FF; color: #fff; }
+
+.goods-card { display: flex; background: #fff; border-radius: 32rpx; padding: 24rpx; margin-bottom: 24rpx; box-shadow: 0 12rpx 32rpx rgba(0,0,0,0.04); transition: transform 0.2s; }
+.goods-card:active { transform: scale(0.98); }
+.goods-img { width: 220rpx; height: 220rpx; border-radius: 20rpx; object-fit: cover; background: #F5F6F8; flex-shrink: 0; }
+.goods-body { flex: 1; margin-left: 24rpx; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.goods-title { font-size: 32rpx; font-weight: bold; color: #333; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+.goods-desc { font-size: 26rpx; color: #666; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 8rpx; }
+.goods-footer { display: flex; justify-content: space-between; align-items: baseline; margin-top: auto; }
+.price { color: #FF2442; font-size: 36rpx; font-weight: bold; font-family: "DIN Alternate", sans-serif; }
+.goods-time { color: #999; font-size: 22rpx; }
+
+.empty { text-align: center; padding: 120rpx 0; color: #999; font-size: 28rpx; }
+.load-more { text-align: center; padding: 40rpx 0; color: #999; font-size: 26rpx; }

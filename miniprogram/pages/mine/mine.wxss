@@ -1,0 +1,92 @@
+/* ==============================
+   我的页 - 与首页统一风格
+   ============================== */
+page { background: #F5F5F8; }
+.mine-page { padding-bottom: 40rpx; }
+
+/* ---- 用户头部 ---- */
+.user-header {
+  background: linear-gradient(180deg, #4A90FF 0%, #6BA3FF 100%);
+  padding: 40rpx 32rpx 32rpx;
+}
+.header-content {
+  display: flex; align-items: center;
+}
+.avatar-wrap {
+  width: 120rpx; height: 120rpx; border-radius: 60rpx;
+  background: #fff; padding: 4rpx; flex-shrink: 0;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.12);
+}
+.user-avatar { width: 100%; height: 100%; border-radius: 50%; }
+
+.user-info { margin-left: 28rpx; flex: 1; color: #fff; }
+.user-name {
+  font-size: 38rpx; font-weight: 700; display: block; margin-bottom: 8rpx;
+}
+.user-meta { display: flex; align-items: center; gap: 12rpx; }
+.user-id { font-size: 24rpx; color: rgba(255,255,255,0.8); }
+.auth-badge {
+  background: rgba(255,255,255,0.2); padding: 2rpx 14rpx;
+  border-radius: 16rpx; font-size: 20rpx; color: #fff;
+}
+
+/* ---- 余额卡片 ---- */
+.balance-card {
+  margin-top: 24rpx; background: rgba(255,255,255,0.15);
+  border-radius: 20rpx; padding: 24rpx 28rpx;
+  display: flex; justify-content: space-between; align-items: center;
+  backdrop-filter: blur(8rpx);
+  border: 2rpx solid rgba(255,255,255,0.2);
+}
+.balance-left {}
+.balance-label { font-size: 22rpx; color: rgba(255,255,255,0.75); display: block; margin-bottom: 4rpx; }
+.balance-amount { display: flex; align-items: baseline; }
+.balance-unit { font-size: 26rpx; color: #fff; font-weight: 700; margin-right: 4rpx; }
+.balance-value { font-size: 44rpx; color: #fff; font-weight: 800; font-family: "DIN Alternate", sans-serif; }
+.balance-btn {
+  background: #fff; color: #4A90FF; font-size: 24rpx; font-weight: 600;
+  padding: 10rpx 32rpx; border-radius: 24rpx;
+}
+
+/* ---- 快捷功能四宫格 ---- */
+.quick-grid {
+  display: flex; margin: 24rpx 24rpx 0; background: #fff;
+  border-radius: 24rpx; padding: 32rpx 8rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.03);
+}
+.quick-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10rpx;
+}
+.quick-item:active { opacity: 0.7; }
+.quick-emoji { font-size: 44rpx; }
+.quick-label { font-size: 24rpx; color: #555; font-weight: 500; }
+
+/* ---- 功能区块 ---- */
+.section-card {
+  margin: 24rpx 24rpx 0; background: #fff;
+  border-radius: 24rpx; padding: 0 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.03);
+}
+.section-title {
+  font-size: 28rpx; font-weight: 700; color: #333;
+  padding: 28rpx 0 8rpx;
+}
+
+.menu-item {
+  display: flex; align-items: center; padding: 28rpx 0;
+  border-bottom: 2rpx solid #F5F5F8;
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-item:active { opacity: 0.7; }
+
+.menu-emoji { font-size: 36rpx; margin-right: 20rpx; flex-shrink: 0; }
+.menu-text { flex: 1; font-size: 30rpx; color: #333; font-weight: 500; }
+.menu-arrow { font-size: 32rpx; color: #CCC; flex-shrink: 0; }
+
+/* ---- 退出登录 ---- */
+.logout-btn {
+  margin: 48rpx 24rpx 40rpx; background: #fff; color: #FF3B30;
+  font-size: 30rpx; font-weight: 600; padding: 24rpx 0;
+  border-radius: 24rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.03);
+}
+.logout-btn::after { border: none; }

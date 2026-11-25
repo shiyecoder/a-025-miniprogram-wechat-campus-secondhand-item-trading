@@ -1,0 +1,27 @@
+<!-- 设置/修改支付密码页 -->
+<view class="setpwd-page">
+  <view class="form-card">
+    <!-- 修改密码时需验证旧密码 -->
+    <view class="form-item" wx:if="{{hasOldPwd}}">
+      <text class="form-label">原支付密码</text>
+      <input class="form-input" type="number" password maxlength="6"
+             placeholder="请输入原6位支付密码" value="{{oldPwd}}" bindinput="onOldPwd" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">{{hasOldPwd ? '新支付密码' : '设置支付密码'}}</text>
+      <input class="form-input" type="number" password maxlength="6"
+             placeholder="请输入6位数字密码" value="{{newPwd}}" bindinput="onNewPwd" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">确认密码</text>
+      <input class="form-input" type="number" password maxlength="6"
+             placeholder="请再次输入密码" value="{{confirmPwd}}" bindinput="onConfirmPwd" />
+    </view>
+  </view>
+
+  <view class="tip-text">支付密码为6位数字，用于充值和支付时验证身份</view>
+
+  <button class="submit-btn" bindtap="doSubmit" loading="{{submitting}}">
+    {{hasOldPwd ? '修改密码' : '设置密码'}}
+  </button>
+</view>

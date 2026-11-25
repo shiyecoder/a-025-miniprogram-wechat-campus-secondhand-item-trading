@@ -1,0 +1,93 @@
+<!-- 个人中心页 -->
+<view class="mine-page">
+  <!-- 用户信息头部 -->
+  <view class="user-header">
+    <view class="header-content">
+      <view class="avatar-wrap" bindtap="goProfile">
+        <image class="user-avatar" src="{{userInfo.avatar ? fileUrl + userInfo.avatar : '/images/default-avatar.png'}}" />
+      </view>
+      <view class="user-info" wx:if="{{isLoggedIn}}">
+        <text class="user-name">{{userInfo.nickname || '用户'}}</text>
+        <view class="user-meta">
+          <text class="user-id">{{userInfo.student_id || '未绑定学号'}}</text>
+          <view class="auth-badge" wx:if="{{userInfo.is_authenticated === 2}}">
+            <text>✓ 已认证</text>
+          </view>
+        </view>
+      </view>
+      <view class="user-info" wx:else bindtap="goLogin">
+        <text class="user-name">点击登录</text>
+        <text class="user-id">登录后享受完整功能</text>
+      </view>
+    </view>
+
+    <!-- 余额卡片 -->
+    <view class="balance-card" wx:if="{{isLoggedIn}}" bindtap="goPage" data-url="/pages/wallet/wallet">
+      <view class="balance-left">
+        <text class="balance-label">我的余额</text>
+        <view class="balance-amount">
+          <text class="balance-unit">¥</text>
+          <text class="balance-value">{{userBalance}}</text>
+        </view>
+      </view>
+      <view class="balance-btn">充值</view>
+    </view>
+  </view>
+
+  <!-- 快捷功能 -->
+  <view class="quick-grid">
+    <view class="quick-item" bindtap="goPage" data-url="/pages/wallet/wallet">
+      <text class="quick-emoji">💰</text>
+      <text class="quick-label">钱包</text>
+    </view>
+    <view class="quick-item" bindtap="goPage" data-url="/pages/order/list">
+      <text class="quick-emoji">📋</text>
+      <text class="quick-label">订单</text>
+    </view>
+    <view class="quick-item" bindtap="goPage" data-url="/pages/favorite/list">
+      <text class="quick-emoji">❤️</text>
+      <text class="quick-label">收藏</text>
+    </view>
+    <view class="quick-item" bindtap="goMyGoods">
+      <text class="quick-emoji">📦</text>
+      <text class="quick-label">发布</text>
+    </view>
+  </view>
+
+  <!-- 常用服务 -->
+  <view class="section-card">
+    <view class="section-title">常用服务</view>
+    <view class="menu-item" bindtap="goPage" data-url="/pages/address/list">
+      <text class="menu-emoji">📍</text>
+      <text class="menu-text">收货地址</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goPage" data-url="/pages/mine/profile">
+      <text class="menu-emoji">👤</text>
+      <text class="menu-text">个人资料</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goPage" data-url="/pages/mine/password">
+      <text class="menu-emoji">🔒</text>
+      <text class="menu-text">修改密码</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 更多 -->
+  <view class="section-card">
+    <view class="section-title">更多</view>
+    <view class="menu-item" bindtap="goPage" data-url="/pages/feedback/feedback">
+      <text class="menu-emoji">💬</text>
+      <text class="menu-text">意见反馈</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goPage" data-url="/pages/announcement/list">
+      <text class="menu-emoji">📢</text>
+      <text class="menu-text">系统公告</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <button class="logout-btn" wx:if="{{isLoggedIn}}" bindtap="doLogout">退出登录</button>
+</view>

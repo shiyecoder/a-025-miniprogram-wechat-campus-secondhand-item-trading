@@ -1,0 +1,89 @@
+<!-- 钱包页面 -->
+<view class="wallet-page">
+  <!-- 余额卡片 -->
+  <view class="balance-card">
+    <view class="balance-bg"></view>
+    <view class="balance-content">
+      <text class="balance-label">账户余额（元）</text>
+      <view class="balance-row">
+        <text class="balance-symbol">¥</text>
+        <text class="balance-num">{{balance}}</text>
+      </view>
+      <view class="balance-actions">
+        <view class="action-item" bindtap="goRecharge">
+          <view class="action-circle">
+            <text class="action-icon">+</text>
+          </view>
+          <text class="action-label">充值</text>
+        </view>
+        <view class="action-item" bindtap="goSetPayPwd">
+          <view class="action-circle">
+            <text class="action-icon">⚙</text>
+          </view>
+          <text class="action-label">{{hasPayPassword ? '修改密码' : '设置密码'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 充值弹窗 -->
+  <view class="modal-mask" wx:if="{{showRecharge}}" bindtap="closeRecharge">
+    <view class="modal-content" catchtap="noop">
+      <view class="modal-header">
+        <text class="modal-title">余额充值</text>
+        <view class="modal-close" bindtap="closeRecharge">×</view>
+      </view>
+      <!-- 快捷金额 -->
+      <view class="amount-grid">
+        <view class="amount-item {{rechargeAmount == item ? 'active' : ''}}" 
+              wx:for="{{amountOptions}}" wx:key="*this"
+              bindtap="selectAmount" data-amount="{{item}}">
+          ¥{{item}}
+        </view>
+      </view>
+      <view class="custom-amount">
+        <text class="custom-label">自定义金额</text>
+        <input class="custom-input" type="digit" placeholder="请输入金额" 
+               value="{{customAmount}}" bindinput="onCustomAmount" />
+      </view>
+      <!-- 支付密码 -->
+      <view class="pay-pwd-section">
+        <text class="pay-pwd-label">支付密码</text>
+        <view class="pwd-input-wrap">
+          <input class="pwd-input" type="number" password maxlength="6" 
+                 value="{{rechargePwd}}" bindinput="onRechargePwd" 
+                 placeholder="请输入6位支付密码" />
+        </view>
+      </view>
+      <button class="confirm-btn" bindtap="doRecharge" loading="{{recharging}}">
+        确认充值 ¥{{rechargeAmount || '0'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 流水记录 -->
+  <view class="log-section">
+    <view class="log-header">
+      <text class="log-title">交易记录</text>
+    </view>
+    <view class="log-list" wx:if="{{logs.length}}">
+      <view class="log-item" wx:for="{{logs}}" wx:key="id">
+        <view class="log-left">
+          <view class="log-type-icon {{item.direction === 1 ? 'income' : 'expense'}}">
+            {{item.direction === 1 ? '+' : '-'}}
+          </view>
+          <view class="log-info">
+            <text class="log-desc">{{item.description}}</text>
+            <text class="log-time">{{item.create_time}}</text>
+          </view>
+        </view>
+        <view class="log-amount {{item.direction === 1 ? 'income' : 'expense'}}">
+          {{item.direction === 1 ? '+' : '-'}}¥{{item.amount}}
+        </view>
+      </view>
+    </view>
+    <view class="empty-log" wx:else>
+      <text>暂无交易记录</text>
+    </view>
+  </view>
+</view>

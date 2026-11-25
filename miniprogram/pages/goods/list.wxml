@@ -1,0 +1,39 @@
+<!-- 商品列表页 -->
+<view class="container">
+  <!-- 筛选栏 -->
+  <view class="filter-bar" wx:if="{{!myGoods}}">
+    <view class="filter-tabs">
+      <view class="filter-tab {{sortBy === 'create_time' ? 'active' : ''}}" data-sort="create_time" bindtap="changeSort">最新</view>
+      <view class="filter-tab {{sortBy === 'price' ? 'active' : ''}}" data-sort="price" bindtap="changeSort">价格↑</view>
+      <view class="filter-tab {{sortBy === 'price_desc' ? 'active' : ''}}" data-sort="price_desc" bindtap="changeSort">价格↓</view>
+      <view class="filter-tab {{showPriceFilter ? 'active' : ''}}" bindtap="togglePriceFilter">价格区间{{minPrice || maxPrice ? ' ●' : ''}}</view>
+    </view>
+    <view class="price-panel" wx:if="{{showPriceFilter}}">
+      <view class="price-inputs">
+        <input class="price-input" type="digit" placeholder="最低价" value="{{minPrice}}" bindinput="onMinPrice" />
+        <text class="price-sep">—</text>
+        <input class="price-input" type="digit" placeholder="最高价" value="{{maxPrice}}" bindinput="onMaxPrice" />
+      </view>
+      <view class="price-actions">
+        <view class="price-btn reset" bindtap="resetPrice">重置</view>
+        <view class="price-btn apply" bindtap="applyPrice">确定</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="goods-list">
+    <view class="goods-card" wx:for="{{goodsList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <image class="goods-img" src="{{item.cover ? fileUrl + item.cover : '/images/no-image.png'}}" mode="aspectFill" />
+      <view class="goods-body">
+        <text class="goods-title">{{item.title}}</text>
+        <text class="goods-desc">{{item.content}}</text>
+        <view class="goods-footer">
+          <text class="price">¥{{item.price}}</text>
+          <text class="goods-time">{{item.create_time}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{!loading && goodsList.length === 0}}">暂无商品</view>
+  <view class="load-more" wx:if="{{loading}}">加载中...</view>
+</view>

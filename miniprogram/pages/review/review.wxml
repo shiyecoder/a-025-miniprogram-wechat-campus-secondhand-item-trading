@@ -1,0 +1,59 @@
+<view class="container">
+  <!-- 商品信息 -->
+  <view class="goods-card" wx:if="{{transaction}}">
+    <image class="goods-img" src="{{cover ? fileUrl + cover : '/images/no-image.png'}}" mode="aspectFill" />
+    <view class="goods-detail">
+      <text class="goods-title">{{transaction.goods_title || '商品已删除'}}</text>
+      <view class="goods-meta">
+        <text class="meta">{{role === 'buyer' ? '卖家' : '买家'}}：{{role === 'buyer' ? transaction.seller_nickname : transaction.buyer_nickname}}</text>
+      </view>
+      <text class="goods-price">¥{{transaction.transaction_price}}</text>
+    </view>
+  </view>
+
+  <!-- 评价表单（未评价） -->
+  <view class="form-card" wx:if="{{!isViewMode}}">
+    <view class="form-title">{{role === 'buyer' ? '评价卖家与商品' : '评价买家'}}</view>
+    <view class="rating-row">
+      <text class="label">评分：</text>
+      <view class="stars">
+        <view class="star {{rating >= i ? 'active' : ''}}"
+              wx:for="{{[1,2,3,4,5]}}" wx:for-item="i" wx:key="*this"
+              data-value="{{i}}" bindtap="setRating">★</view>
+      </view>
+      <text class="rating-text">{{rating}}分</text>
+    </view>
+    <textarea class="content-input"
+              placeholder="请输入评价内容..."
+              value="{{content}}"
+              maxlength="500"
+              bindinput="onContent" />
+    <button class="submit-btn" bindtap="submit" loading="{{submitting}}">提交评价</button>
+  </view>
+
+  <!-- 我的评价（已评价） -->
+  <view class="review-card" wx:if="{{myReview}}">
+    <view class="review-title">我的评价</view>
+    <view class="review-rating">
+      <view class="star {{myReview.rating >= i ? 'active' : ''}}"
+            wx:for="{{[1,2,3,4,5]}}" wx:for-item="i" wx:key="*this">★</view>
+      <text class="rating-text">{{myReview.rating}}分</text>
+    </view>
+    <view class="review-content">{{myReview.content || '（无评价内容）'}}</view>
+    <view class="review-time">{{myReview.create_time}}</view>
+  </view>
+
+  <!-- 对方评价 -->
+  <view class="review-card" wx:if="{{otherReview}}">
+    <view class="review-title">{{otherReview.reviewer_id === transaction.buyer_id ? '买家评价' : '卖家评价'}}</view>
+    <view class="review-rating">
+      <view class="star {{otherReview.rating >= i ? 'active' : ''}}"
+            wx:for="{{[1,2,3,4,5]}}" wx:for-item="i" wx:key="*this">★</view>
+      <text class="rating-text">{{otherReview.rating}}分</text>
+    </view>
+    <view class="review-content">{{otherReview.content || '（无评价内容）'}}</view>
+    <view class="review-time">{{otherReview.create_time}}</view>
+  </view>
+
+  <view class="empty-tip" wx:if="{{isViewMode && !myReview && !otherReview}}">暂无评价</view>
+</view>

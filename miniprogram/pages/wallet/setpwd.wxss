@@ -1,0 +1,13 @@
+page { background: #F7F8FA; }
+.setpwd-page { padding: 32rpx; }
+
+.form-card { background: #fff; border-radius: 32rpx; padding: 16rpx 32rpx; box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.03); }
+.form-item { padding: 28rpx 0; border-bottom: 2rpx solid #F5F6F8; }
+.form-item:last-child { border-bottom: none; }
+.form-label { font-size: 28rpx; color: #333; font-weight: 500; display: block; margin-bottom: 16rpx; }
+.form-input { height: 88rpx; background: #F5F6F8; border-radius: 24rpx; padding: 0 32rpx; font-size: 32rpx; letter-spacing: 8rpx; }
+
+.tip-text { font-size: 24rpx; color: #999; margin: 24rpx 16rpx; }
+
+.submit-btn { margin-top: 48rpx; background: linear-gradient(135deg, #0066FF 0%, #0052CC 100%); color: #fff; font-size: 34rpx; font-weight: bold; border-radius: 48rpx; height: 96rpx; line-height: 96rpx; box-shadow: 0 12rpx 32rpx rgba(0, 102, 255, 0.25); }
+.submit-btn::after { border: none; }

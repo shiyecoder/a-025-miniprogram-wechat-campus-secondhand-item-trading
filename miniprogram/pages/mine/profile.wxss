@@ -1,0 +1,8 @@
+page { background: #F7F8FA; }
+.form-group { background: #fff; margin: 32rpx; border-radius: 40rpx; padding: 0 32rpx; box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.03); }
+.form-item { display: flex; justify-content: space-between; align-items: center; padding: 32rpx 0; border-bottom: 2rpx solid #F0F0F0; }
+.form-item:last-child { border-bottom: none; }
+.label { font-size: 32rpx; color: #333; font-weight: bold; }
+.input { flex: 1; text-align: right; font-size: 30rpx; padding-left: 32rpx; }
+.avatar { width: 96rpx; height: 96rpx; border-radius: 48rpx; background: #F5F6F8; }
+.submit-btn { margin: 80rpx 32rpx; background: linear-gradient(135deg, #4A90FF 0%, #357AE8 100%); color: #fff; border-radius: 40rpx; text-align: center; padding: 24rpx 0; font-size: 32rpx; font-weight: bold; box-shadow: 0 8rpx 20rpx rgba(74, 144, 255, 0.2); }

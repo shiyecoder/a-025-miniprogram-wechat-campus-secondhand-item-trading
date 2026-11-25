@@ -1,0 +1,87 @@
+<view class="container">
+  <!-- 角色切换Tab -->
+  <view class="role-tabs">
+    <view class="role-tab {{roleTab === item.key ? 'active' : ''}}"
+          wx:for="{{roleTabs}}" wx:key="key"
+          data-key="{{item.key}}" bindtap="switchRoleTab">
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <view class="order-card" wx:for="{{orders}}" wx:key="id">
+      <view class="order-header">
+        <text class="order-no">订单#{{item.id}}</text>
+        <text class="order-role">{{item.buyer_id === currentUserId ? '买入' : '卖出'}}</text>
+        <text class="order-status {{item.status === 2 ? 'success' : item.status === 3 || item.status === 4 ? 'danger' : ''}}">{{statusMap[item.status]}}</text>
+      </view>
+      <view class="goods-info">
+        <image class="goods-img" src="{{item.cover ? fileUrl + item.cover : '/images/no-image.png'}}" mode="aspectFill" />
+        <view class="goods-detail">
+          <text class="goods-title">{{item.goods_title || '商品已删除'}}</text>
+          <view class="goods-meta">
+            <text class="meta-label">{{item.buyer_id === currentUserId ? '卖家' : '买家'}}：</text>
+            <text class="meta-value">{{item.buyer_id === currentUserId ? item.seller_nickname : item.buyer_nickname}}</text>
+          </view>
+          <text class="goods-price">¥{{item.transaction_price}}</text>
+        </view>
+      </view>
+      <view class="order-footer">
+        <text class="time">{{item.create_time}}</text>
+        <view class="order-actions">
+          <!-- 待付款：买家可支付或取消 -->
+          <block wx:if="{{item.status === 0 && item.buyer_id === currentUserId}}">
+            <view class="mini-btn pay" bindtap="goPayOrder" data-id="{{item.id}}" data-price="{{item.transaction_price}}">去支付</view>
+            <view class="mini-btn cancel" bindtap="cancelOrder" data-id="{{item.id}}">取消</view>
+          </block>
+          <!-- 待付款：卖家可拒绝或取消 -->
+          <block wx:if="{{item.status === 0 && item.seller_id === currentUserId}}">
+            <view class="mini-btn cancel" bindtap="rejectOrder" data-id="{{item.id}}">拒绝</view>
+            <view class="mini-btn cancel" bindtap="cancelOrder" data-id="{{item.id}}">取消</view>
+          </block>
+          <!-- 已付款：买家确认收货 -->
+          <view wx:if="{{item.status === 1 && item.buyer_id === currentUserId}}" class="mini-btn" bindtap="confirmReceive" data-id="{{item.id}}">确认收货</view>
+          <!-- 已付款：卖家可拒绝 -->
+          <view wx:if="{{item.status === 1 && item.seller_id === currentUserId}}" class="mini-btn cancel" bindtap="rejectOrder" data-id="{{item.id}}">拒绝</view>
+          <!-- 已付款：双方可取消 -->
+          <view wx:if="{{item.status === 1}}" class="mini-btn cancel" bindtap="cancelOrder" data-id="{{item.id}}">取消</view>
+          <!-- 已完成：评价 -->
+          <view wx:if="{{item.status === 2 && !item.hasReviewed}}" class="mini-btn pay" bindtap="goReview" data-id="{{item.id}}">去评价</view>
+          <view wx:if="{{item.status === 2 && item.hasReviewed}}" class="mini-btn cancel" bindtap="viewReview" data-id="{{item.id}}">查看评价</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && orders.length === 0}}">暂无订单</view>
+  <view class="load-more" wx:if="{{loading}}">加载中...</view>
+  <view class="no-more" wx:if="{{noMore && orders.length > 0}}">没有更多了</view>
+
+  <!-- 支付弹窗 -->
+  <view class="pay-modal-mask" wx:if="{{showPayModal}}" bindtap="closePayModal">
+    <view class="pay-modal" catchtap="noop">
+      <view class="pay-modal-header">
+        <text class="pay-modal-title">确认支付</text>
+        <view class="pay-modal-close" bindtap="closePayModal">×</view>
+      </view>
+      <view class="pay-amount">
+        <text class="pay-amount-label">支付金额</text>
+        <view class="pay-amount-row">
+          <text class="pay-symbol">¥</text>
+          <text class="pay-num">{{payingPrice}}</text>
+        </view>
+      </view>
+      <view class="pay-balance {{userBalance * 1 < payingPrice * 1 ? 'insufficient' : ''}}">余额: ¥{{userBalance}}{{userBalance * 1 < payingPrice * 1 ? '（余额不足）' : ''}}</view>
+      <view class="pay-pwd-area">
+        <text class="pay-pwd-label">支付密码</text>
+        <view class="pay-pwd-wrap">
+          <input class="pay-pwd-input" type="number" password maxlength="6"
+                 placeholder="请输入6位支付密码" value="{{payPassword}}"
+                 bindinput="onPayPwd" focus="{{showPayModal}}" />
+        </view>
+      </view>
+      <button class="pay-confirm-btn" bindtap="confirmPay" loading="{{paying}}">确认支付</button>
+    </view>
+  </view>
+</view>

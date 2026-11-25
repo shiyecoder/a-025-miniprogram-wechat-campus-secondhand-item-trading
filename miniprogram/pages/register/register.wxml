@@ -1,0 +1,51 @@
+<!-- 注册页 -->
+<view class="register-page">
+  <!-- 顶部背景区 -->
+  <view class="top-area">
+    <image class="top-bg" src="/images/login-bg.png" mode="aspectFill" />
+    <view class="top-mask"></view>
+    <view class="top-content">
+      <text class="app-name">创建账号</text>
+      <text class="app-slogan">加入校园二手交易平台</text>
+    </view>
+  </view>
+
+  <!-- 表单区 -->
+  <view class="form-card">
+    <text class="form-title">填写信息</text>
+
+    <view class="input-group">
+      <text class="input-label">学号</text>
+      <view class="input-wrap">
+        <input class="input" placeholder="请输入13位学号" maxlength="13" value="{{form.student_id}}" bindinput="onInput" data-field="student_id" />
+      </view>
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">昵称</text>
+      <view class="input-wrap">
+        <input class="input" placeholder="请输入昵称" value="{{form.nickname}}" bindinput="onInput" data-field="nickname" />
+      </view>
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">密码</text>
+      <view class="input-wrap">
+        <input class="input" type="password" placeholder="请输入密码（至少6位）" value="{{form.password}}" bindinput="onInput" data-field="password" />
+      </view>
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">确认密码</text>
+      <view class="input-wrap">
+        <input class="input" type="password" placeholder="再次输入密码" value="{{confirmPwd}}" bindinput="onConfirmInput" />
+      </view>
+    </view>
+
+    <button class="register-btn" bindtap="doRegister" loading="{{loading}}">注 册</button>
+
+    <view class="bottom-link">
+      <text class="link-text" bindtap="goLogin">已有账号？去登录</text>
+    </view>
+  </view>
+</view>

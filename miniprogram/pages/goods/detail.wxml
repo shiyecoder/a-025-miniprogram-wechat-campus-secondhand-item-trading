@@ -1,0 +1,90 @@
+<!-- 商品详情页 -->
+<view class="container">
+  <view class="detail-card" wx:if="{{goods}}">
+    <!-- 图片轮播 -->
+    <swiper class="img-swiper" indicator-dots autoplay circular wx:if="{{imageList.length}}">
+      <swiper-item wx:for="{{imageList}}" wx:key="*this">
+        <image src="{{fileUrl + item}}" mode="aspectFill" class="swiper-img" bindtap="previewImage" data-url="{{fileUrl + item}}" />
+      </swiper-item>
+    </swiper>
+
+    <!-- 价格和标题 -->
+    <view class="price-row">
+      <text class="price">¥{{goods.price}}</text>
+      <text class="views">{{goods.view_count}}次浏览</text>
+    </view>
+    <view class="title">{{goods.title}}</view>
+
+    <!-- 标签 -->
+    <view class="tag-row">
+      <text class="tag tag-success" wx:if="{{goods.category_name}}">{{goods.category_name}}</text>
+      <text class="tag tag-info">{{tradeTypeText}}</text>
+      <text class="tag tag-warning" wx:if="{{goods.trade_location}}">{{goods.trade_location}}</text>
+    </view>
+
+    <!-- 商品描述 -->
+    <view class="section">
+      <view class="section-title">商品描述</view>
+      <view class="section-content">{{goods.content || '暂无描述'}}</view>
+    </view>
+
+    <!-- 卖家信息 -->
+    <view class="seller-card">
+      <image class="seller-avatar" src="{{goods.user_avatar ? fileUrl + goods.user_avatar : '/images/default-avatar.png'}}" />
+      <view class="seller-info">
+        <text class="seller-name">{{goods.user_nickname || '匿名用户'}}</text>
+        <text class="seller-time">发布于 {{formatTime(goods.create_time)}}</text>
+      </view>
+    </view>
+
+    <!-- 底部操作栏 - 自己的商品 -->
+    <view class="action-bar" wx:if="{{isOwner}}">
+      <view class="action-btn buy-btn" bindtap="editGoods">
+        <text>✏️ 编辑</text>
+      </view>
+      <view class="action-btn buy-btn {{goods.status === 1 ? 'warn' : 'primary'}}" bindtap="toggleStatus">
+        <text>{{goods.status === 1 ? '下架商品' : '重新上架'}}</text>
+      </view>
+    </view>
+    <!-- 底部操作栏 - 别人的商品 -->
+    <view class="action-bar" wx:else>
+      <view class="action-btn fav-btn {{isFavorite ? 'active' : ''}}" bindtap="toggleFavorite">
+        <text>{{isFavorite ? '❤️' : '🤍'}}</text>
+        <text>{{isFavorite ? '已收藏' : '收藏'}}</text>
+      </view>
+      <view class="action-btn buy-btn" bindtap="contactSeller">
+        <text>联系卖家</text>
+      </view>
+      <view class="action-btn buy-btn primary" bindtap="buyGoods">
+        <text>立即购买</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 支付弹窗 -->
+  <view class="pay-modal-mask" wx:if="{{showPayModal}}" bindtap="closePayModal">
+    <view class="pay-modal" catchtap="noop">
+      <view class="pay-modal-header">
+        <text class="pay-modal-title">确认支付</text>
+        <view class="pay-modal-close" bindtap="closePayModal">×</view>
+      </view>
+      <view class="pay-amount">
+        <text class="pay-amount-label">支付金额</text>
+        <view class="pay-amount-row">
+          <text class="pay-symbol">¥</text>
+          <text class="pay-num">{{goods.price}}</text>
+        </view>
+      </view>
+      <view class="pay-balance {{userBalance * 1 < goods.price * 1 ? 'insufficient' : ''}}">余额: ¥{{userBalance}}{{userBalance * 1 < goods.price * 1 ? '（余额不足）' : ''}}</view>
+      <view class="pay-pwd-area">
+        <text class="pay-pwd-label">支付密码</text>
+        <view class="pay-pwd-wrap">
+          <input class="pay-pwd-input" type="number" password maxlength="6"
+                 placeholder="请输入6位支付密码" value="{{payPassword}}"
+                 bindinput="onPayPwd" focus="{{showPayModal}}" />
+        </view>
+      </view>
+      <button class="pay-confirm-btn" bindtap="confirmPay" loading="{{paying}}">确认支付</button>
+    </view>
+  </view>
+</view>

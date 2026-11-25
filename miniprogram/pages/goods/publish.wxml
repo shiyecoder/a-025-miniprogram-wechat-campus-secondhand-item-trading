@@ -1,0 +1,54 @@
+<!-- 发布商品页 -->
+<view class="container">
+  <view class="form-card">
+    <view class="form-item">
+      <text class="label">商品标题 <text class="required">*</text></text>
+      <input class="input" placeholder="请输入商品标题" value="{{form.title}}" bindinput="onInput" data-field="title" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">价格（元） <text class="required">*</text></text>
+      <input class="input" type="digit" placeholder="请输入价格" value="{{form.price}}" bindinput="onInput" data-field="price" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">商品分类 <text class="required">*</text></text>
+      <picker mode="selector" range="{{categoryNames}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="picker-value">{{categoryIndex >= 0 ? categoryNames[categoryIndex] : '请选择分类'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">交易方式</text>
+      <picker mode="selector" range="{{tradeTypes}}" value="{{tradeTypeIndex}}" bindchange="onTradeTypeChange">
+        <view class="picker-value">{{tradeTypes[tradeTypeIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">交易地点</text>
+      <input class="input" placeholder="如：食堂门口" value="{{form.trade_location}}" bindinput="onInput" data-field="trade_location" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">商品描述</text>
+      <textarea class="textarea" placeholder="详细描述商品成色、使用情况等" value="{{form.content}}" bindinput="onInput" data-field="content" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">商品图片（最多5张）</text>
+      <view class="image-list">
+        <view class="image-item" wx:for="{{imageList}}" wx:key="*this">
+          <image src="{{fileUrl + item}}" mode="aspectFill" class="preview-img" />
+          <view class="remove-btn" bindtap="removeImage" data-index="{{index}}">×</view>
+        </view>
+        <view class="add-image" wx:if="{{imageList.length < 5}}" bindtap="chooseImage">
+          <text class="add-icon">+</text>
+          <text class="add-text">添加图片</text>
+        </view>
+      </view>
+    </view>
+
+    <button class="submit-btn" bindtap="submitGoods" loading="{{submitting}}">{{editId ? '保存修改' : '发布商品'}}</button>
+  </view>
+</view>

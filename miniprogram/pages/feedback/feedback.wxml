@@ -1,0 +1,27 @@
+<view class="feedback-page">
+  <!-- 提交区 -->
+  <view class="submit-card">
+    <text class="card-title">反馈内容</text>
+    <textarea class="textarea" placeholder="请描述您遇到的问题或建议..." value="{{content}}" bindinput="onInput" maxlength="500" />
+    <view class="char-count">{{content.length || 0}}/500</view>
+    <button class="submit-btn" bindtap="submitFeedback" loading="{{submitting}}">提交反馈</button>
+  </view>
+
+  <!-- 历史反馈列表 -->
+  <view class="list-section" wx:if="{{feedbacks.length}}">
+    <text class="section-title">我的反馈</text>
+    <view class="fb-item" wx:for="{{feedbacks}}" wx:key="id">
+      <view class="fb-header">
+        <view class="fb-status {{item.reply ? 'replied' : 'pending'}}">{{item.reply ? '已回复' : '待处理'}}</view>
+        <text class="fb-time">{{item.create_time}}</text>
+      </view>
+      <text class="fb-content">{{item.content}}</text>
+      <view class="fb-reply-box" wx:if="{{item.reply}}">
+        <text class="reply-label">管理员回复</text>
+        <text class="reply-text">{{item.reply}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!feedbacks.length}}">暂无反馈记录</view>
+</view>

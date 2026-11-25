@@ -1,0 +1,35 @@
+page { background: #F5F5F8; }
+.fav-page { padding: 24rpx; }
+.fav-item {
+  display: flex; background: #fff; border-radius: 24rpx;
+  padding: 24rpx; margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.03);
+}
+.fav-img {
+  width: 180rpx; height: 180rpx; border-radius: 16rpx;
+  flex-shrink: 0; background: #F5F6F8;
+}
+.fav-body {
+  flex: 1; margin-left: 24rpx; display: flex;
+  flex-direction: column; justify-content: space-between;
+  overflow: hidden;
+}
+.fav-title {
+  font-size: 30rpx; font-weight: 600; color: #333; line-height: 1.4;
+  display: -webkit-box; -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2; overflow: hidden;
+}
+.fav-desc {
+  font-size: 24rpx; color: #999; margin-top: 8rpx;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.fav-bottom {
+  display: flex; justify-content: space-between; align-items: center; margin-top: 12rpx;
+}
+.fav-price {
+  font-size: 34rpx; color: #FF2442; font-weight: 700;
+}
+.fav-del-btn {
+  font-size: 24rpx; color: #999; padding: 8rpx 24rpx;
+  border-radius: 24rpx; background: #F5F6F8;
+}

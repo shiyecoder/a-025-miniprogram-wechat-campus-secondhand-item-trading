@@ -1,0 +1,37 @@
+<!-- 登录页 -->
+<view class="login-page">
+  <!-- 顶部背景区 -->
+  <view class="top-area">
+    <image class="top-bg" src="/images/login-bg.png" mode="aspectFill" />
+    <view class="top-mask"></view>
+    <view class="top-content">
+      <text class="app-name">校园二手交易</text>
+      <text class="app-slogan">让闲置流转 · 让价值延续</text>
+    </view>
+  </view>
+
+  <!-- 表单区 -->
+  <view class="form-card">
+    <text class="form-title">账号登录</text>
+
+    <view class="input-group">
+      <text class="input-label">学号</text>
+      <view class="input-wrap">
+        <input class="input" placeholder="请输入学号" value="{{student_id}}" bindinput="onStudentIdInput" />
+      </view>
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">密码</text>
+      <view class="input-wrap">
+        <input class="input" type="password" placeholder="请输入密码" value="{{password}}" bindinput="onPasswordInput" />
+      </view>
+    </view>
+
+    <button class="login-btn" bindtap="doLogin" loading="{{loading}}">登 录</button>
+
+    <view class="bottom-link">
+      <text class="link-text" bindtap="goRegister">没有账号？去注册</text>
+    </view>
+  </view>
+</view>

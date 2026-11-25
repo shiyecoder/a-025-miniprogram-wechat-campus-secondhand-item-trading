@@ -1,0 +1,16 @@
+<view class="ann-page">
+  <view class="ann-card" wx:for="{{announcements}}" wx:key="id" bindtap="toggleExpand" data-idx="{{index}}">
+    <view class="ann-header">
+      <view class="ann-title-row">
+        <view class="ann-dot"></view>
+        <text class="ann-title">{{item.title}}</text>
+      </view>
+      <text class="ann-time">{{item.create_time}}</text>
+    </view>
+    <view class="ann-body {{expandIdx === index ? 'expanded' : ''}}">
+      <text class="ann-content">{{item.content}}</text>
+    </view>
+    <view class="ann-expand">{{expandIdx === index ? '收起' : '展开详情'}}</view>
+  </view>
+  <view class="empty" wx:if="{{announcements.length === 0}}">暂无公告</view>
+</view>

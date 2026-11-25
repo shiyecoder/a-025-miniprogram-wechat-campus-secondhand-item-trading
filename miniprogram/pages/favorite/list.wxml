@@ -1,0 +1,14 @@
+<view class="fav-page">
+  <view class="fav-item" wx:for="{{favorites}}" wx:key="id" bindtap="goDetail" data-id="{{item.goods_id}}">
+    <image class="fav-img" src="{{item.cover ? fileUrl + item.cover : '/images/no-image.png'}}" mode="aspectFill" />
+    <view class="fav-body">
+      <text class="fav-title">{{item.goods ? item.goods.title : '商品已删除'}}</text>
+      <text class="fav-desc" wx:if="{{item.goods && item.goods.content}}">{{item.goods.content}}</text>
+      <view class="fav-bottom">
+        <text class="fav-price" wx:if="{{item.goods}}">¥{{item.goods.price}}</text>
+        <view class="fav-del-btn" catchtap="removeFav" data-id="{{item.goods_id}}">取消收藏</view>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{!loading && favorites.length === 0}}">暂无收藏</view>
+</view>
